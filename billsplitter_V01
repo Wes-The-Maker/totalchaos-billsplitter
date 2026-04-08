@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>⚡TOTAL CHAOS! BILL SPLITTER⚡</title>
+    <style>
+        /* --- THE PUNK-RETRO-CUTE THEME --- */
+        :root {
+            /* 90s Neon & Punk Colors */
+            --magenta: #ff00ff; /* Retro Cute */
+            --cyan: #00ffff;    /* Retro Cute */
+            --yellow: #ffff00;  /* High Contrast Punk */
+            --black: #0a0a0a;   /* Hardcore */
+            --white: #ffffff;
+            
+            /* Modern accents */
+            --bg-texture: url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAQAAAAECAYAAACp8Z5+AAAAIklEQVQIW2NkQAKrVq36z8gAFWNgYGBkgAsyMYAFmRhAMgAm7QoLR0+NqwAAAABJRU5ErkJggg=='); /* Photocopy Noise */
+        }
+
+        /* --- Global Brutalism Styles --- */
+        body { 
+            font-family: 'Courier New', Courier, monospace; /* Classic 90s Code/Zine font */
+            background-color: #dfdfdf;
+            background-image: var(--bg-texture);
+            color: var(--black);
+            padding: 10px;
+            display: flex;
+            justify-content: center;
+            overflow-x: hidden;
+        }
+
+        /* Jagged 90s Comic Book Border */
+        .jagged-border {
+            border: 4px solid var(--black);
+            box-shadow: 6px 6px 0px var(--black); /* Retro drop shadow */
+        }
+
+        .container { max-width: 600px; width: 100%; }
+
+        /* --- Input Styles (Glitchy and Bold) --- */
+        .card { 
+            background: var(--white);
+            padding: 15px;
+            margin-bottom: 25px;
+            transform: rotate(-1deg); /* Punk asymmetry */
+        }
+
+        h1.main-title {
+            font-family: 'Arial Black', Gadget, sans-serif;
+            text-transform: uppercase;
+            font-size: 2rem;
+            text-align: center;
+            background: var(--black);
+            color: var(--white);
+            padding: 10px;
+            margin-bottom: 10px;
+            letter-spacing: -2px;
+            transform: rotate(2deg);
+        }
+
+        h2.section-header { 
+            margin-top: 0; 
+            font-size: 1.2rem; 
+            text-transform: uppercase; 
+            background: var(--cyan); 
+            color: var(--black); 
+            padding: 5px; 
+            display: inline-block; 
+            transform: skew(-10deg);
+        }
+
+        /* --- Visualizer (Dithered 90s Gradient) --- */
+        .visualizer-container { 
+            height: 40px; 
+            display: flex; 
+            border: 4px solid var(--black);
+            background: #ccc; /* Dithered look */
+            margin: 20px 0; 
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .vis-segment { 
+            height: 100%; 
+            transition: width 0.6s cubic-bezier(0.68, -0.55, 0.27, 1.55); /* Cute Bounce Animation */
+            border-right: 2px solid var(--black);
+            position: relative;
+        }
+        
+        /* Cute Star icon for segments */
+        .vis-segment::after {
+            content: '★';
+            position: absolute;
+            right: 5px;
+            top: 5px;
+            color: rgba(255,255,255,0.7);
+            font-size: 1rem;
+        }
+
+        /* --- Input Fields (Raw and Outlined) --- */
+        .input-group { margin-bottom: 15px; flex: 1; }
+        label { display: block; font-size: 0.9rem; font-weight: bold; text-transform: uppercase; color: var(--black); margin-bottom: 2px; }
+        input { 
+            width: 100%; 
+            padding: 10px; 
+            border: 3px solid var(--black); 
+            background: var(--white);
+            font-family: inherit;
+            font-weight: bold;
+            font-size: 1rem;
+            color: var(--black);
+        }
+        input:focus { background: var(--yellow); outline: none; }
+
+        /* --- People and Items (Chaos Layout) --- */
+        .person-card { 
+            border: 4px solid var(--black); 
+            background: var(--white);
+            transform: rotate(1deg); 
+            margin-bottom: 30px;
+        }
+        /* Color strip on top */
+        .person-color-strip { height: 10px; background: var(--p-color); margin: -15px -15px 15px -15px; border-bottom: 4px solid var(--black); }
+
+        .item-row { display: flex; gap: 5px; margin-bottom: 8px; align-items: center; }
+        .item-row input[type="text"] { flex: 3; background: #eee; } /* Raw look */
+        .item-row input[type="number"] { flex: 2; text-align: right;}
+
+        /* --- BUTTONS (Hardcore & Glossy Retro) --- */
+        button { 
+            cursor: pointer; 
+            font-family: 'Arial Black', sans-serif;
+            text-transform: uppercase;
+            font-weight: 900;
+            border: 4px solid var(--black);
+            box-shadow: 4px 4px 0px var(--black);
+            transition: 0.1s ease-in;
+            position: relative;
+        }
+        
+        button:active { box-shadow: 0px 0px 0px var(--black); transform: translate(4px, 4px); }
+
+        .btn-add-friend { 
+            background: var(--magenta); 
+            color: var(--white); 
+            width: 100%; 
+            padding: 20px; 
+            font-size: 1.3rem; 
+            margin-top: -10px;
+            transform: rotate(-1deg);
+        }
+
+        .btn-item { background: var(--black); color: var(--cyan); font-size: 0.8rem; padding: 5px 10px; }
+        
+        /* The 'X' remove button is maximized punk */
+        .btn-remove-item { 
+            background: var(--white); 
+            color: var(--black); 
+            font-size: 1.2rem; 
+            border: 3px solid var(--black);
+            box-shadow: 2px 2px 0 var(--black);
+            width: 35px; height: 35px; padding: 0;
+        }
+        .btn-remove-item:hover { background: var(--magenta); color: var(--white); }
+
+        /* Summary styles */
+        .summary-row { display: flex; align-items: center; gap: 8px; font-size: 1rem; margin-bottom: 8px; background: #eee; padding: 5px; border: 2px solid #000; }
+        .color-dot { width: 15px; height: 15px; border: 2px solid var(--black); }
+        .total-row { font-size: 2.2rem; font-family: 'Arial Black', sans-serif; letter-spacing: -3px; color: var(--black); background: var(--yellow); padding: 10px; text-align: center; border: 4px solid var(--black); margin: 20px 0; transform: rotate(1deg); }
+        .copy-btn { background: var(--cyan); color: var(--black); width: 100%; padding: 15px; font-size: 1rem; }
+
+        /* Animation for appearance */
+        @keyframes punkIn {
+            0% { transform: scale(0.8) rotate(5deg); opacity: 0; }
+            100% { transform: scale(1) rotate(0deg); opacity: 1; }
+        }
+        .person-card { animation: punkIn 0.3s ease-out; }
+
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1 class="main-title ⚡jagged-border⚡">⚡TOTAL CHAOS! BILL SPLITTER⚡</h1>
+
+    <div class="card jagged-border">
+        <h2 class="section-header">1. SYSTEM FEES</h2>
+        <div style="display: flex; gap: 10px;">
+            <div class="input-group">
+                <label>TAX ($)</label>
+                <input type="number" id="globalTax" value="0" step="0.01" oninput="calculate()">
+            </div>
+            <div class="input-group">
+                <label>TIP (%)</label>
+                <input type="number" id="globalTip" value="15" oninput="calculate()">
+            </div>
+        </div>
+    </div>
+
+    <div class="card jagged-border" style="transform: rotate(1deg);">
+        <h2 class="section-header">2. THE DAMAGE</h2>
+        <div class="visualizer-container" id="visualizer"></div>
+        <div id="summary"></div>
+        <div class="total-row jagged-border" id="grandTotalDisplay">$0.00</div>
+        <button class="copy-btn jagged-border" onclick="copySummary()">> COPY SUMMARY TO CHAT_</button>
+    </div>
+
+    <div id="peopleContainer"></div>
+    <button class="btn-add-friend jagged-border" onclick="addPerson()">+ ADD NEW FRIEND (CHAOS)</button>
+    
+    <div style="font-size: 0.7rem; text-align: center; margin-top: 30px; color: #888;">
+        [SPLIT_LOGIC_V96.1] - Run on Windows 95/NT
+    </div>
+</div>
+
+<script>
+    /* Static Punk/Vaporwave Palette */
+    const colors = ['#ff00ff', '#00ffff', '#ffff00', '#ff4500', '#7fff00', '#0000ff'];
+    let people = [
+        { id: 1, name: "Wesley", color: colors[0], items: [{ name: "PIZZA_SLICE", price: 25 }] },
+        { id: 2, name: "Christy", color: colors[1], items: [{ name: "DRINKS", price: 15 }] }
+    ];
+
+    function addPerson() {
+        const color = colors[people.length % colors.length];
+        people.push({ id: Date.now(), name: "FRIEND_" + (people.length+1), color: color, items: [{ name: "ITEM", price: 0 }] });
+        render();
+    }
+
+    function removePerson(id) {
+        if(confirm("DELETE THIS FRIEND FROM EXISTENCE?")) {
+            people = people.filter(p => p.id !== id);
+            render();
+        }
+    }
+
+    function addItem(personId) {
+        const person = people.find(p => p.id === personId);
+        person.items.push({ name: "NEW_ITEM", price: 0 });
+        render();
+    }
+
+    function removeItem(personId, itemIndex) {
+        const person = people.find(p => p.id === personId);
+        person.items.splice(itemIndex, 1);
+        render();
+    }
+
+    function updatePerson(id, field, value) {
+        const person = people.find(p => p.id === id);
+        person[field] = value.toUpperCase(); // Punk likes CAPS
+        calculate();
+    }
+
+    function updateItem(personId, itemIndex, field, value) {
+        const person = people.find(p => p.id === personId);
+        if (field === 'price') {
+            person.items[itemIndex][field] = parseFloat(value) || 0;
+        } else {
+            person.items[itemIndex][field] = value.toUpperCase();
+        }
+        calculate();
+    }
+
+    /* Standard Proportional Calculation Logic (Shared with previous version) */
+    function calculate() {
+        let subtotal = 0;
+        people.forEach(p => p.items.forEach(i => subtotal += i.price));
+        
+        const tax = parseFloat(document.getElementById('globalTax').value) || 0;
+        const tipPercent = parseFloat(document.getElementById('globalTip').value) || 0;
+        const tipAmount = subtotal * (tipPercent / 100);
+        const grandTotal = subtotal + tax + tipAmount;
+        
+        const multiplier = subtotal > 0 ? grandTotal / subtotal : 0;
+
+        let summaryHtml = "";
+        let visualizerHtml = "";
+
+        people.forEach(p => {
+            let personSubtotal = 0;
+            p.items.forEach(i => personSubtotal += i.price);
+            const personOwes = personSubtotal * multiplier;
+            const percent = grandTotal > 0 ? (personOwes / grandTotal) * 100 : 0;
+
+            if (percent > 0) {
+                // Visualization Segment with Dithered Look
+                visualizerHtml += `<div class="vis-segment" style="width: ${percent}%; background: ${p.color};"></div>`;
+            }
+
+            // Text Summary
+            summaryHtml += `
+                <div class="summary-row">
+                    <div class="color-dot" style="background: ${p.color}"></div>
+                    <span style="flex:1; font-weight:bold;">${p.name || 'FRIEND'}</span>
+                    <span style="background:var(--black); color:${p.color}; padding: 2px 5px;">$${personOwes.toFixed(2)}</span>
+                    <span style="font-size: 0.7rem; color: #666; width: 40px; text-align: right;">${Math.round(percent)}%</span>
+                </div>`;
+        });
+
+        document.getElementById('visualizer').innerHTML = visualizerHtml;
+        document.getElementById('summary').innerHTML = summaryHtml;
+        document.getElementById('grandTotalDisplay').innerText = `$${grandTotal.toFixed(2)}`;
+    }
+
+    /* Render DOM Elements with stylized templates */
+    function render() {
+        const container = document.getElementById('peopleContainer');
+        container.innerHTML = "";
+        people.forEach(p => {
+            const div = document.createElement('div');
+            div.className = 'card person-card jagged-border';
+            div.style.setProperty('--p-color', p.color); // Color inject
+            div.innerHTML = `
+                <div class="person-color-strip"></div>
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; gap: 10px;">
+                    <input type="text" value="${p.name}" oninput="updatePerson(${p.id}, 'name', this.value)" placeholder="NAME..." style="border:none; background:var(--black); color:var(--white); font-family:'Arial Black'; font-size:1.1rem; width: 60%;">
+                    <button class="btn-remove-item" onclick="removePerson(${p.id})">✖</button>
+                </div>
+                <div id="items-${p.id}">
+                    ${p.items.map((item, idx) => `
+                        <div class="item-row">
+                            <input type="text" value="${item.name}" oninput="updateItem(${p.id}, ${idx}, 'name', this.value)" placeholder="ITEM...">
+                            <input type="number" value="${item.price}" oninput="updateItem(${p.id}, ${idx}, 'price', this.value)" placeholder="0.00">
+                            <button class="btn-remove-item" style="width:25px; height:25px; font-size:1rem; border-width:2px;" onclick="removeItem(${p.id}, ${idx})">✕</button>
+                        </div>
+                    `).join('')}
+                </div>
+                <button class="btn-item" onclick="addItem(${p.id})">+ ADD_ITEM_</button>
+            `;
+            container.appendChild(div);
+        });
+        calculate();
+    }
+
+    function copySummary() {
+        let text = "🚨 BILL_SUMMARY_DEATH_REPORT 🚨\n";
+        people.forEach(p => {
+            // Find the owed amount displayed in the summary
+            const owed = document.querySelector(`.summary-row .color-dot[style*="${p.color}"]`).parentElement.querySelectorAll('span')[1].innerText;
+            text += `> ${p.name || 'FRIEND'}: ${owed}\n`;
+        });
+        text += `\n>> TOTAL_CHAOS: ${document.getElementById('grandTotalDisplay').innerText}`;
+        navigator.clipboard.writeText(text);
+        alert("SUMMARY COPIED! Ready to paste into the digital void.");
+    }
+
+    render();
+</script>
+
+</body>
+</html>
